@@ -1,9 +1,15 @@
 /* =========================================================
    줍줍딜 — data/deals.json 렌더러
    · affiliateUrl 이 채워지면 그 링크를, 비어 있으면 searchUrl 사용
+   · 데이터 직독 구조: GitHub Pages의 최신 deals.json 을 먼저 읽고,
+     실패하면 같은 사이트의 ./data/deals.json(마지막 배포 사본)으로 대체
    ========================================================= */
 (function () {
   "use strict";
+
+  /* 데이터만 갱신하는 커밋은 Netlify 빌드를 건너뛰므로, 화면은 GitHub Pages 원본을 먼저 봐야 최신입니다. */
+  var DATA_PRIMARY = "https://wodnr2295-design.github.io/jupjup-deal/data/deals.json";
+  var DATA_FALLBACK = "data/deals.json";
 
   var state = { data: null, filter: "all", sort: "pick" };
 
@@ -286,12 +292,25 @@
       "인터넷 연결을 확인한 뒤 새로고침해 주세요. 잠시 후에도 그대로라면 문의 메일로 알려 주세요.</div>";
   }
 
+  /* 캐시 방지용 query 를 붙여 JSON 을 읽습니다. */
+  function fetchJSON(url) {
+    var bust = url + (url.indexOf("?") < 0 ? "?" : "&") + "v=" + Date.now();
+    return fetch(bust, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " — " + url);
+      return r.json();
+    });
+  }
+
+  /* GitHub Pages 우선 → 실패 시 로컬 사본. */
+  function loadData() {
+    return fetchJSON(DATA_PRIMARY).catch(function (err) {
+      console.warn("[줍줍딜] GitHub Pages 데이터를 읽지 못해 로컬 사본을 씁니다.", err);
+      return fetchJSON(DATA_FALLBACK);
+    });
+  }
+
   function boot() {
-    fetch("data/deals.json?v=" + Date.now(), { cache: "no-cache" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status + " — data/deals.json");
-        return r.json();
-      })
+    loadData()
       .then(function (data) {
         state.data = data;
         renderMeta();
