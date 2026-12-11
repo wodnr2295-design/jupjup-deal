@@ -4,7 +4,7 @@
     "brandAccent": "딜",
     "tagline": "자취·1인 가구 가성비 큐레이션",
     "title": "자취생 겨울 꿀템 15종 실제 가격 비교",
-    "updatedAt": "2026-12-10",
+    "updatedAt": "2026-12-11",
     "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
     "contact": "dkahdekd@naver.com",
     "siteUrl": "https://jupjup-deal.netlify.app/",
@@ -751,10 +751,10 @@
       "name": "미닉스 미니건조기 PRO+",
       "tableName": "미닉스",
       "model": "MNMD-120G",
-      "price": 275280,
-      "priceLabel": "275,280원",
-      "priceNote": "쿠팡 로켓배송 · 정가 519,000원 46% 할인 · 와우 가입 쿠폰 시 269,280원",
-      "priceCheckedAt": "2026-12-10",
+      "price": 279000,
+      "priceLabel": "279,000원",
+      "priceNote": "쿠팡 로켓배송 · 정가 519,000원 46% 할인 · 와우 가입 쿠폰 시 265,150원",
+      "priceCheckedAt": "2026-12-11",
       "badge": "3kg·UV-C",
       "badgeType": "low",
       "specs": {
@@ -775,7 +775,7 @@
       "fit": "자리가 얕고(42cm) 수건을 한 번에 많이 말리는 분",
       "compare": {
         "모델명": "MNMD-120G",
-        "확인 가격": "275,280원",
+        "확인 가격": "279,000원",
         "건조 용량": "표준 3kg / 최대 3.5kg",
         "크기 (W×D×H)": "490×418×631mm",
         "무게": "17kg",
@@ -814,11 +814,11 @@
     },
     {
       "label": "가전까지 한 번에",
-      "total": "약 39만 원",
-      "amount": 394280,
+      "total": "약 40만 원",
+      "amount": 398000,
       "items": [
         "샤오미 진공청소기 G20 Lite 119,000",
-        "미닉스 미니건조기 PRO+ 275,280"
+        "미닉스 미니건조기 PRO+ 279,000"
       ]
     }
   ],
